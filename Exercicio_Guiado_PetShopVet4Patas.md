@@ -703,9 +703,9 @@ controller.cadastrarCliente(1, 'Ana', '123', '99999', 'ana@exemplo.com');
 controller.cadastrarAnimal(1, 'Luna', 'Gato', 'SRD', 2, 4.5, 'Fêmea');
 controller.cadastrarVeterinario(1, 'Dr. Pedro', 'CRMV-RS 123', 'Clínica Geral', '99999');
 controller.cadastrarServico(1, 'Vacinação', 90, 20);
-const atendimento = controller.realizarAtendimento(1, '2026-07-22', 'Vacina de rotina');
+const atendimento = controller.realizarAtendimento(1, '2026-11-30', 'Vacina de rotina');
 if (atendimento) {
-    controller.registrarPagamento('PIX', 90, '2026-07-22');
+    controller.registrarPagamento('PIX', 90, '2026-11-30');
     controller.finalizarAtendimento();
     view.exibirAtendimento(atendimento);
 }
