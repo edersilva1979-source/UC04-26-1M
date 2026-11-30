@@ -625,63 +625,8 @@ Pagamento: Pendente
 ============================================
 ```
 
-## 15. Testes automatizados: testes.ts
 
-Não quero que vocês avaliem o sistema apenas pelo que aparece na tela. Vamos escrever testes que verificam se cada regra realmente funciona. Não precisamos instalar Jest ou outra biblioteca para esta atividade.
-
-### Arquivo `src/testes.ts`
-
-```typescript
-import { AtendimentoController } from './controller/AtendimentoController';
-import { AtendimentoView } from './view/AtendimentoView';
-const c = new AtendimentoController();
-const view = new AtendimentoView();
-let total = 0;
-function verificar(condicao: boolean, nome: string): void {
-    if (!condicao) throw new Error('Falhou: ' + nome);
-    total++;
-    view.exibirMensagem('OK: ' + nome);
-}
-verificar(c.cadastrarAnimal(1,'Thor','Cão','SRD',4,10) === null,'Animal sem cliente');
-verificar(c.realizarAtendimento(1,'2026-07-22','') === null,'Atendimento sem cadastros');
-verificar(!c.finalizarAtendimento() && !c.cancelarAtendimento(),'Sem atendimento');
-c.cadastrarCliente(1,'Mariana','123','999','a@exemplo.com');
-verificar(c.cadastrarAnimal(1,'Thor','Cão','SRD',4,10)?.dono === c.obterCliente(),'Associação com cliente');
-c.cadastrarVeterinario(1,'Camila','123','Clínica');
-verificar(c.cadastrarServico(1,'Consulta',0,30) === null,'Valor zero');
-verificar(c.cadastrarServico(1,'Consulta',100,0) === null,'Duração zero');
-verificar(c.cadastrarServico(1,'  ',100,30) === null,'Descrição vazia');
-verificar(c.cadastrarServico(1,'Consulta',NaN,30) === null,'Valor não numérico');
-c.cadastrarServico(1,'Consulta',150,40);
-const a = c.realizarAtendimento(1,'2026-07-22','Inicial');
-if (!a) throw new Error('Atendimento não criado');
-verificar(a.consultarSituacao() === 'Em andamento' && !a.foiCancelado() && !a.foiFinalizado(),'Estado inicial');
-verificar(a.calcularValorTotal() === 150 && a.calcularValorComDesconto(10) === 135,'Cálculos');
-verificar(c.alterarObservacoes('Nova') && a.observacoes === 'Nova','Observações');
-verificar(!c.finalizarAtendimento(),'Finalização sem pagamento');
-verificar(!c.registrarPagamento('PIX',149,'2026-07-22'),'Pagamento insuficiente');
-verificar(c.registrarPagamento('PIX',150,'2026-07-22'),'Pagamento válido');
-verificar(!c.registrarPagamento('PIX',150,'2026-07-22'),'Pagamento duplicado');
-verificar(c.finalizarAtendimento() && a.consultarSituacao() === 'Finalizado','Finalização');
-verificar(!c.finalizarAtendimento() && !c.cancelarAtendimento(),'Estado finalizado protegido');
-const b = c.realizarAtendimento(2,'2026-07-23','');
-if (!b) throw new Error('Segundo atendimento não criado');
-verificar(c.cancelarAtendimento() && b.consultarSituacao() === 'Cancelado','Cancelamento');
-verificar(!c.cancelarAtendimento() && !c.finalizarAtendimento() && !c.registrarPagamento('PIX',150,'2026-07-23'),'Estado cancelado protegido');
-view.exibirMensagem(`Total: ${total} testes aprovados.`);
-```
-
-A função `verificar` recebe uma condição booleana e o nome do teste. Quando a condição for falsa, `throw new Error` interrompe a execução. Quando for verdadeira, incrementamos o contador e exibimos a confirmação. Os testes são executados em sequência e utilizam objetos em memória, sem arrays.
-
-Executem:
-
-```bash
-npm test
-```
-
-Ao final, esperamos a mensagem `Total: 19 testes aprovados.`. Se houver falha, leiam o nome da regra exibida, localizem o método correspondente e confiram o código.
-
-## 16. Documentação do repositório
+## 15. Documentação do repositório
 
 Para concluir, criem o `README.md` na raiz. Vou manter abaixo o conteúdo do README do projeto original. Copiem apenas o conteúdo dentro do bloco externo de quatro crases, preservando as três crases internas, que formatam os exemplos de código no GitHub.
 
@@ -768,15 +713,8 @@ if (atendimento) {
 
 Substitua a sequência de demonstração existente por esse exemplo, mantendo a criação do controller e da view.
 
-## 5. Testes
 
-```bash
-npm test
-```
-
-Executa 19 verificações, incluindo cadastros inválidos, associação, cálculo, pagamento e transições de estado. Uma falha gera um erro e interrompe a execução.
-
-## 6. Decisões de implementação
+## 5. Decisões de implementação
 
 * Todos os quatro desafios extras e o desafio final foram incorporados. A regra final exige pagamento antes da finalização.
 * O desconto é apenas uma simulação, não altera o valor original nem o mínimo exigido para pagamento.
@@ -786,14 +724,14 @@ Executa 19 verificações, incluindo cadastros inválidos, associação, cálcul
 * Não há arrays no código da aplicação, menus, readline-sync, banco de dados ou armazenamento JSON. package.json e tsconfig.json são arquivos obrigatórios de configuração, não arquivos de dados.
 * Os dados existem somente em memória; não há histórico, integração financeira ou persistência. O pagamento é simulado, sem transação real.
 
-## 7. Solução de problemas
+## 6. Solução de problemas
 
 Se npm não for reconhecido, instale Node.js e reabra o VS Code. Se o TypeScript não for encontrado, execute npm install. Se npm.ps1 for bloqueado no PowerShell, use o perfil Prompt de Comando do terminal do VS Code ou execute npm.cmd em vez de npm. Se dist/main.js não existir, execute npm run build antes de npm start.
 ````
 
 ## 17. Exercícios de fixação
 
-Depois de executar a versão original e conferir os 19 testes, quero que vocês experimentem as seguintes alterações temporárias no `main.ts`. Façam uma alteração de cada vez, executem o sistema e depois restaurem o código original.
+Depois de executar a versão original, quero que vocês experimentem as seguintes alterações temporárias no `main.ts`. Façam uma alteração de cada vez, executem o sistema e depois restaurem o código original.
 
 1. Troquem o nome, a espécie e o peso do animal por dados fictícios diferentes.
 2. Tentem cadastrar um animal antes do cliente e expliquem por que recebem `null`.
