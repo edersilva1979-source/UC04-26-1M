@@ -491,21 +491,21 @@ if (animal) view.exibirAnimal(animal);
 view.exibirVeterinario(veterinario);
 if (servico) view.exibirServico(servico);
 
-const atendimento = controller.realizarAtendimento(1, '2026-07-22', 'Animal apresentou falta de apetite.');
+const atendimento = controller.realizarAtendimento(1, '2026-11-30', 'Animal apresentou falta de apetite.');
 if (atendimento) {
     view.exibirAtendimento(atendimento);
     view.exibirDesconto(atendimento.calcularValorComDesconto(10));
     controller.alterarObservacoes('Animal examinado. Orientações fornecidas ao responsável.');
     view.exibirMensagem(controller.finalizarAtendimento() ? 'Finalizado.' : 'Finalização sem pagamento recusada.');
-    view.exibirMensagem(controller.registrarPagamento('PIX', 100, '2026-07-22') ? 'Pagamento confirmado.' : 'Pagamento insuficiente recusado.');
-    view.exibirMensagem(controller.registrarPagamento('PIX', 150, '2026-07-22') ? 'Pagamento confirmado.' : 'Erro no pagamento.');
+    view.exibirMensagem(controller.registrarPagamento('PIX', 100, '2026-11-30') ? 'Pagamento confirmado.' : 'Pagamento insuficiente recusado.');
+    view.exibirMensagem(controller.registrarPagamento('PIX', 150, '2026-11-30') ? 'Pagamento confirmado.' : 'Erro no pagamento.');
     view.exibirMensagem(controller.finalizarAtendimento() ? '✅ Atendimento finalizado.' : 'Erro na finalização.');
     view.exibirMensagem(controller.cancelarAtendimento() ? 'Cancelado.' : 'Cancelamento de atendimento finalizado recusado.');
     view.exibirAtendimento(atendimento);
 } else view.exibirMensagem('Erro: atendimento não criado.');
 
 // Novo atendimento após o encerramento do anterior, sem guardar histórico.
-const segundo = controller.realizarAtendimento(2, '2026-07-23', 'Retorno agendado.');
+const segundo = controller.realizarAtendimento(2, '2026-12-01', 'Retorno agendado.');
 if (segundo) {
     view.exibirMensagem(controller.cancelarAtendimento() ? '✅ Segundo atendimento cancelado.' : 'Erro no cancelamento.');
     view.exibirMensagem(controller.finalizarAtendimento() ? 'Finalizado.' : 'Finalização de atendimento cancelado recusada.');
@@ -518,7 +518,7 @@ if (segundo) {
 1. Criamos o Controller e a View e exibimos o título.
 2. Cadastramos Mariana, Thor, a veterinária Camila e a consulta de R$ 150,00.
 3. Exibimos os cadastros. Os testes `if (animal)` e `if (servico)` evitam passar valores nulos à View.
-4. Criamos o atendimento em 22/07/2026 e exibimos a situação inicial.
+4. Criamos o atendimento em 30/11/2026 e exibimos a situação inicial.
 5. Simulamos 10% de desconto e alteramos as observações.
 6. Tentamos finalizar antes de pagar. A operação deve ser recusada.
 7. Tentamos pagar R$ 100,00. O pagamento deve ser recusado.
@@ -584,7 +584,7 @@ Animal: Thor
 Cliente: Mariana Souza
 Veterinário: Dra. Camila Martins
 Serviço: Consulta veterinária
-Data: 22/07/2026
+Data: 30/11/2026
 Observações: Animal apresentou falta de apetite.
 Valor total: R$ 150,00
 Situação: Em andamento
@@ -601,14 +601,14 @@ Animal: Thor
 Cliente: Mariana Souza
 Veterinário: Dra. Camila Martins
 Serviço: Consulta veterinária
-Data: 22/07/2026
+Data: 30/11/2026
 Observações: Animal examinado. Orientações fornecidas ao responsável.
 Valor total: R$ 150,00
 Situação: Finalizado
 Pagamento: Confirmado
 Forma: PIX
 Valor pago: R$ 150,00
-Data do pagamento: 22/07/2026
+Data do pagamento: 30/11/2026
 ============================================
 ✅ Segundo atendimento cancelado.
 Finalização de atendimento cancelado recusada.
@@ -617,7 +617,7 @@ Animal: Thor
 Cliente: Mariana Souza
 Veterinário: Dra. Camila Martins
 Serviço: Consulta veterinária
-Data: 23/07/2026
+Data: 01/12/2026
 Observações: Retorno agendado.
 Valor total: R$ 150,00
 Situação: Cancelado
