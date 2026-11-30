@@ -88,7 +88,11 @@ Na raiz, criem o arquivo `package.json`. Não precisamos executar `npm init`, po
 {"name":"petshopvet4patas",
 "version":"1.0.0",
 "private":true,
-"scripts":{"build":"tsc","start":"node dist/main.js","dev":"npm run build && npm start","test":"npm run build && node dist/testes.js"},
+"scripts":{
+"build":"tsc",
+"start":"node dist/main.js",
+"dev":"npm run build && npm start",
+"test":"npm run build && node dist/testes.js"},
 "devDependencies":{"typescript":"5.8.3"}}
 ```
 
