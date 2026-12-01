@@ -1,5 +1,8 @@
 # 🐾 Exercício guiado: PetShop e Clínica Veterinária 4Patas
 
+## Entrega do Trabalho, na discussão, do link abaixo:
+### https://github.com/edersilva1979-source/UC04-26-1M/discussions/1
+
 **Programação Orientada a Objetos com TypeScript | MVC**
 
 **Professor: Éder Silva**
